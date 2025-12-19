@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+  <title>Heart Frame SVG + Thư + Nhạc</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      font-family: sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("https://i.pinimg.com/originals/47/4a/03/474a03ab8c0e3ecac643202d12f08655.gif") center/cover no-repeat;
+    }
+
+    svg {
+      width: 600px;
+      height: auto;
+    }
+  #myGif {
+    position: fixed;   /* cố định trên màn hình */
+    top: 300px;        /* khoảng cách từ trên xuống, chỉnh theo ý */
+    left: -40px;       /* khoảng cách từ trái sang, chỉnh theo ý */
+    width: 300px;      /* chỉnh to nhỏ GIF */
+    z-index: 999;     /* đảm bảo nằm trên các layer khác */
+  }
+  
+#myCanh {
+    position: fixed;   /* cố định trên màn hình */
+    top: 260px;        /* khoảng cách từ trên xuống, chỉnh theo ý */
+    left: 215px;       /* khoảng cách từ trái sang, chỉnh theo ý */
+    width: 300px;      /* chỉnh to nhỏ GIF */
+    z-index: 998;     /* đảm bảo nằm trên các layer khác */
+  }
+
+
+  #myNo {
+    position: fixed;   /* cố định trên màn hình */
+    top: 210px;        /* khoảng cách từ trên xuống, chỉnh theo ý */
+    left: 815px;       /* khoảng cách từ trái sang, chỉnh theo ý */
+    width: 80px;      /* chỉnh to nhỏ GIF */
+    z-index: 999;     /* đảm bảo nằm trên các layer khác */
+  }
+  
+
+#myIdol {
+    position: fixed;   /* cố định trên màn hình */
+    top: 310px;        /* khoảng cách từ trên xuống, chỉnh theo ý */
+    left: 1100px;       /* khoảng cách từ trái sang, chỉnh theo ý */
+    width: 330px;      /* chỉnh to nhỏ GIF */
+    z-index: 999;     /* đảm bảo nằm trên các layer khác */
+  }
+  #myPhuong {
+    position: fixed;   /* cố định trên màn hình */
+    top: 270px;        /* khoảng cách từ trên xuống, chỉnh theo ý */
+    left: 270px;       /* khoảng cách từ trái sang, chỉnh theo ý */
+    width: 175px;      /* chỉnh to nhỏ GIF */
+    z-index: 999;     /* đảm bảo nằm trên các layer khác */
+  }
+
+  #myBitch {
+    position: fixed;   /* cố định trên màn hình */
+    top: 130px;        /* khoảng cách từ trên xuống, chỉnh theo ý */
+    left: 930px;       /* khoảng cách từ trái sang, chỉnh theo ý */
+    width: 150px;      /* chỉnh to nhỏ GIF */
+    z-index: 999;     /* đảm bảo nằm trên các layer khác */
+  }
+ 
+  #myMeo {
+    position: fixed;   /* cố định trên màn hình */
+    top: 0px;        /* khoảng cách từ trên xuống, chỉnh theo ý */
+    left: 1270px;       /* khoảng cách từ trái sang, chỉnh theo ý */
+    width: 250px;      /* chỉnh to nhỏ GIF */
+    z-index: 999;     /* đảm bảo nằm trên các layer khác */
+  }
+
+ /* ICON GÓC TRÁI */
+    .letter-icon {
+      position: fixed;
+      top: 5px;
+      left: 0px;
+      width: 250px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .letter-icon img {
+      width: 100%;
+      transition: transform 0.3s;
+    }
+
+    .letter-icon:hover img {
+      transform: scale(1.1) rotate(-3deg);
+    }
+
+    /* MODAL THƯ */
+    .letter-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .letter-paper {
+      background: #fffaf3;
+      padding: 30px 40px;
+      max-width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      animation: openLetter 0.4s ease;
+      font-family: 'Pacifico', cursive;
+      font-size: 19px;
+    }
+
+    .letter-paper h2 {
+      text-align: center;
+      margin-top: 0;
+    }
+
+    @keyframes openLetter {
+      from { transform: scale(0.7) rotateX(30deg); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+  
+
+   /* NÚT NHẠC */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: 40px;
+      border: 2px solid white;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb, #ffd6e8);
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 0 10px rgba(255,192,203,0.8),
+                  0 0 20px rgba(255,192,203,0.6);
+      transition: all 0.2s ease;
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #ff69b4, #ffb6c1);
+      box-shadow: 0 0 20px hotpink;
+    }
+
+    .music-btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEART SVG -->
+  <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="heartClip">
+        <path d="M256 464 C256 464 32 320 32 176 C32 80 128 32 192 80 C224 104 256 144 256 144 C256 144 288 104 320 80 C384 32 480 80 480 176 C480 320 256 464 256 464 Z"/>
+      </clipPath>
+    </defs>
+    <image
+      href="https://i.postimg.cc/8Ck6Dczb/Screenshot-2025-12-19-212625.png"
+      x="-41" y="20" width="512" height="512"
+      preserveAspectRatio="xMidYMid slice"
+      clip-path="url(#heartClip)"
+    />
+    <path
+      d="M256 464 C256 464 32 320 32 176 C32 80 128 32 192 80 C224 104 256 144 256 144 C256 144 288 104 320 80 C384 32 480 80 480 176 C480 320 256 464 256 464 Z"
+      fill="none" stroke="#ff9a9e" stroke-width="18"
+    />
+  </svg>
+
+  <!-- ICON THƯ -->
+  <div class="letter-icon" onclick="openLetter()">
+    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXUyMWIzcTFhcWQ4a2E4YWJkNjZkazJ5aGw2MjJpMGN2eG5iY2NrbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cJHAJn3dPZlpTFjDV0/giphy.gif" alt="letter">
+  </div>
+
+<!-- MODAL THƯ -->
+<div class="letter-modal" id="letterModal" onclick="closeLetter(event)">
+  <div class="letter-paper">
+    <h2>🎂 Happy Birthday Yến Phượng - Bống 🎂</h2>
+    <p>
+      Chúc mừng sinh nhật m, hehe.<br>
+      Chúc m ngày càng vui vẻ, học giỏi, đẹp,<br>
+      siêu cấp dễ thương, siêu cấp hài hước,<br>
+      siêu cấp lầy lội và nhởi với t tiếp 🤓🎉
+    </p>
+
+    <!-- GIF xung quanh thư -->
+    <img src="https://i.pinimg.com/originals/76/77/25/7677256725ba1aff4f5a03ee1f98e23a.gif" 
+         style="position:absolute; top:-75px; left:-75px; width:150px; height:150px;">
+    <img src="https://i.pinimg.com/originals/9c/1e/db/9c1edbef4d09afbf55fcd2be136b11df.gif" 
+         style="position:absolute; bottom:-30px; right:-50px; width:115px; height:115px;">
+  </div>
+</div>
+
+<style>
+.letter-paper {
+  background: #fffaf3;
+  padding: 30px 40px;
+  max-width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  animation: openLetter 0.4s ease;
+  font-family: 'Pacifico', cursive; 
+  position: relative; /* để GIF nằm trong thư */
+  text-align: center; /* chữ nằm chính giữa */
+}
+
+.letter-paper h2 {
+  margin-top: 0;
+  font-size: 28px; /* cỡ chữ title */
+}
+
+.letter-paper p {
+  font-size: 21px;     /* cỡ chữ nội dung */
+  line-height: 1.5;    /* khoảng cách dòng */
+  margin: 10px 0 0 0;
+  white-space: normal; /* cho xuống dòng theo <br> */
+}
+</style>
+
+
+
+
+  <!-- NHẠC -->
+  <audio id="music" loop>
+    <source src="trucmai.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    ▶ Bật nhạc 🎵
+  </button>
+
+  <script>
+    // THƯ
+    function openLetter() {
+      document.getElementById("letterModal").style.display = "flex";
+    }
+    function closeLetter(e) {
+      if (e.target.id === "letterModal") {
+        document.getElementById("letterModal").style.display = "none";
+      }
+    }
+
+    // NHẠC
+    let isPlaying = false;
+    function toggleMusic() {
+      const music = document.getElementById("music");
+      const btn = document.getElementById("musicBtn");
+
+      if (!isPlaying) {
+        music.play();
+        btn.innerHTML = "⏸ Tắt nhạc";
+        isPlaying = true;
+      } else {
+        music.pause();
+        btn.innerHTML = "▶ Bật nhạc 🎵";
+        isPlaying = false;
+      }
+    }
+
+</script>
+
+<img id="myGif" src="https://i.pinimg.com/originals/17/b2/17/17b217f6f092e303d6f5b5eb04eee7ed.gif" alt="my gif">
+<img id="myBitch" src="https://i.pinimg.com/originals/c6/64/b3/c664b3a43f23ac324ebfb1fa2edbf6bc.gif" alt="my bitch">
+<img id="myMeo" src="https://i.pinimg.com/originals/37/a4/b0/37a4b0b9cea7997e46ae90c01a8cd195.gif" alt="my meo">
+<img id="myIdol" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGxybWVxc3N2NnAybHBrc2gwOHY5cmM5ZTB2dW02OHA4bTlnaWV4biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/SJqsXYvvutXCLQHoeR/giphy.gif" alt="my idol">
+<img id="myPhuong" src="https://i.postimg.cc/HsF0GRj7/taoanhdep-sticker-4494.png" alt="my phuong">
+<img id="myNo" src="https://i.pinimg.com/originals/52/44/52/5244522c8020135e977e1020becae037.gif" alt="my no">
+<img id="myCanh" src="https://i.pinimg.com/originals/2b/b4/a7/2bb4a7a057d6656e48347e2ac15468e9.gif" alt="my canh">
+</body>
+</html>
+
+
